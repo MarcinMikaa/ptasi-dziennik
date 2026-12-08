@@ -72,7 +72,20 @@ Panel symuluje sieć, ale prawdziwy test też jest ważny:
 
 ## Do oddania
 
-- [ ] Zrzut ekranu panelu z komunikatem „Aplikacja jest offline-first!”
-- [ ] Pliki `sw.js` i `js/app.js`
-- [ ] Odpowiedzi (2–3 zdania każda): dlaczego dla API wybrałeś network first, a dla obrazków cache first?
+- [x] Zrzut ekranu panelu z komunikatem „Aplikacja jest offline-first!”
+
+  ![Panel testów: 14 z 14 i komunikat „Aplikacja jest offline-first!”](rozwiazanie/aplikacja-jest-offline-first.png)
+
+- [x] Pliki `sw.js` i `js/app.js` (opis poprawek: [NAPRAWY.md](NAPRAWY.md))
+- [x] Odpowiedzi (2–3 zdania każda): dlaczego dla API wybrałeś network first, a dla obrazków cache first?
   Co by się stało bez stałego `id` obserwacji?
+
+  Lista obserwacji zmienia się przy każdym zapisie, więc online musi być świeża, a kopia z cache przydaje się dopiero bez sieci albo przy lie-fi. Dlatego API idzie najpierw do sieci, z limitem 3 sekund. Obrazki ptaków się nie zmieniają, więc cache first daje szybki start i oszczędza transfer, a limit 10 wpisów pilnuje, żeby nie zapchały pamięci.
+
+  Bez stałego `id` serwer uznałby każde ponowne wysłanie z kolejki za nową obserwację. Gdyby zapisał wpis, a odpowiedź nie dotarła do aplikacji, po powrocie sieci obserwacja poszłaby drugi raz i na liście pojawiłby się duplikat. Stałe `id` z `crypto.randomUUID()`, nadane przy zapisie, pozwala serwerowi rozpoznać powtórkę.
+
+## Wersja online
+
+https://ptasi-dziennik.onrender.com
+
+Darmowy plan Render usypia serwer po 15 minutach bez ruchu, więc pierwsze otwarcie po przerwie trwa około minuty.
